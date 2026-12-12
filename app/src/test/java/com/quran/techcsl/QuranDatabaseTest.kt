@@ -9,14 +9,20 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
 /**
  * Opens the real prepackaged `assets/database/quran.db` through Room, on the JVM via
  * Robolectric — no emulator needed. This is the one thing a plain `assembleDebug` build can't
  * catch: Room validates the asset's on-disk schema against what the `@Entity`/`@Fts4` classes
  * expect, and throws at runtime (not at compile time) if they don't match exactly.
+ *
+ * Pinned to API 34: Robolectric 4.14.1 doesn't ship a shadow framework for the app's real
+ * compileSdk/targetSdk (36) yet. This only affects which Android version this JVM test
+ * simulates — the app itself still targets/compiles against 36.
  */
 @RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
 class QuranDatabaseTest {
 
     @Test
