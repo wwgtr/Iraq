@@ -1,0 +1,7 @@
+.gradle/
+build/
+*.iml
+.idea/
+local.properties
+.kotlin/
+app/src/main/assets/database/*.db
