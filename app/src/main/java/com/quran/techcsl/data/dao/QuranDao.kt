@@ -65,4 +65,7 @@ interface TafsirDao {
 
     @Query("SELECT * FROM tafsir_intros WHERE bookId = :bookId AND surah = :surah")
     suspend fun intro(bookId: String, surah: Int): TafsirIntroEntity?
+
+    @Query("SELECT * FROM tafsir_entries WHERE bookId = :bookId AND surah = :surah ORDER BY ayahStart")
+    suspend fun entriesForSurah(bookId: String, surah: Int): List<TafsirEntryEntity>
 }

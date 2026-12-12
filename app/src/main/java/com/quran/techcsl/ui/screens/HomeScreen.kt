@@ -1,0 +1,86 @@
+package com.quran.techcsl.ui.screens
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AutoStories
+import androidx.compose.material.icons.filled.Bookmarks
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.SelfImprovement
+import androidx.compose.material.icons.filled.VolunteerActivism
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+
+private enum class HomeTab(val label: String) {
+    QURAN("القرآن"),
+    ADHKAR("الأذكار"),
+    DUAA("الأدعية"),
+    LIBRARY("المحفوظات"),
+}
+
+/**
+ * The app's single bottom-nav shell. Each tab keeps its own scroll/filter state across
+ * switches (remembered here, not inside the tab composables), matching the Flutter app's
+ * persistent bottom-tab behavior.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun HomeScreen(
+    onOpenSurah: (Int, Int?) -> Unit,
+    onOpenSearch: () -> Unit,
+    onOpenAdhkarCategory: (String) -> Unit,
+) {
+    var tab by rememberSaveable { mutableStateOf(HomeTab.QURAN) }
+
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text(if (tab == HomeTab.QURAN) "قرآني" else tab.label) },
+                actions = {
+                    if (tab == HomeTab.QURAN) {
+                        IconButton(onClick = onOpenSearch) {
+                            Icon(Icons.Default.Search, contentDescription = "بحث")
+                        }
+                    }
+                },
+            )
+        },
+        bottomBar = {
+            NavigationBar {
+                NavigationBarItem(
+                    selected = tab == HomeTab.QURAN,
+                    onClick = { tab = HomeTab.QURAN },
+                    icon = { Icon(Icons.Default.AutoStories, contentDescription = null) },
+                    label = { Text(HomeTab.QURAN.label) },
+                )
+                NavigationBarItem(
+                    selected = tab == HomeTab.ADHKAR,
+                    onClick = { tab = HomeTab.ADHKAR },
+                    icon = { Icon(Icons.Default.SelfImprovement, contentDescription = null) },
+                    label = { Text(HomeTab.ADHKAR.label) },
+                )
+                NavigationBarItem(
+                    selected = tab == HomeTab.DUAA,
+                    onClick = { tab = HomeTab.DUAA },
+                    icon = { Icon(Icons.Default.VolunteerActivism, contentDescription = null) },
+                    label = { Text(HomeTab.DUAA.label) },
+                )
+                NavigationBarItem(
+                    selected = tab == HomeTab.LIBRARY,
+                    onClick = { tab = HomeTab.LIBRARY },
+                    icon = { Icon(Icons.Default.Bookmarks, contentDescription = null) },
+                    label = { Text(HomeTab.LIBRARY.label) },
+                )
+            }
+        },
+    ) { padding ->
+        Box(modifier = Modifier.padding(padding).fillMaxSize()) {
+            when (tab) {
+                HomeTab.QURAN -> QuranTab(onOpenSurah = onOpenSurah)
+                HomeTab.ADHKAR -> AdhkarHomeTab(onOpenCategory = onOpenAdhkarCategory)
+                HomeTab.DUAA -> DuaaTab()
+                HomeTab.LIBRARY -> LibraryTab(onOpenVerse = { s, a -> onOpenSurah(s, a) })
+            }
+        }
+    }
+}

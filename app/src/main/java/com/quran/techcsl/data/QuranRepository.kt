@@ -28,4 +28,9 @@ class QuranRepository(context: Context) {
         db.tafsirDao().entryFor(bookId, surah, ayah)
 
     suspend fun tafsirBooks() = db.tafsirDao().books()
+
+    suspend fun tafsirIntro(bookId: String, surah: Int) = db.tafsirDao().intro(bookId, surah)
+
+    suspend fun tafsirEntriesForSurah(bookId: String, surah: Int) =
+        db.tafsirDao().entriesForSurah(bookId, surah)
 }
