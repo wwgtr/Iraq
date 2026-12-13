@@ -24,9 +24,12 @@ import com.quran.techcsl.data.QuranRepository
 import com.quran.techcsl.data.entity.SurahEntity
 import com.quran.techcsl.data.entity.VerseEntity
 import com.quran.techcsl.data.user.UserDataRepository
+import com.quran.techcsl.ui.theme.AppFonts
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.launch
+
+private data class DisplayVerse(val ayah: Int, val text: String)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -43,9 +46,12 @@ fun ReadingScreen(
 
     var surah by remember { mutableStateOf<SurahEntity?>(null) }
     var verses by remember { mutableStateOf<List<VerseEntity>>(emptyList()) }
+    var displayVerses by remember { mutableStateOf<List<DisplayVerse>>(emptyList()) }
     val bookmarkedAyahs = remember { mutableStateMapOf<Int, Boolean>() }
     var noteDialogAyah by remember { mutableStateOf<Int?>(null) }
     val listState = rememberLazyListState()
+    val themeSettings by userRepo.themeSettingsFlow().collectAsState(initial = null)
+    val useMushafFont = themeSettings?.useMushafFont ?: false
 
     LaunchedEffect(surahId) {
         surah = repo.surah(surahId)
@@ -55,6 +61,15 @@ fun ReadingScreen(
         val index = verses.indexOfFirst { it.ayah == jumpTo }
         if (index >= 0) listState.scrollToItem(index)
     }
+
+    LaunchedEffect(surahId, useMushafFont, verses) {
+        displayVerses = if (useMushafFont) {
+            repo.mushafVerses(surahId).map { DisplayVerse(it.ayah, it.textGlyph) }
+        } else {
+            verses.map { DisplayVerse(it.ayah, it.textHafs) }
+        }
+    }
+    val readingFont = if (useMushafFont) AppFonts.HafsSmart else AppFonts.Amiri
 
     // Persist the last-visible verse as the reading position, debounced so it isn't
     // written on every pixel of scroll.
@@ -91,13 +106,14 @@ fun ReadingScreen(
                 .fillMaxSize()
                 .padding(16.dp),
         ) {
-            items(verses, key = { it.ayah }) { verse ->
+            items(displayVerses, key = { it.ayah }) { verse ->
                 val isBookmarked = bookmarkedAyahs[verse.ayah] ?: false
                 Row(verticalAlignment = Alignment.Top) {
                     Text(
-                        text = verse.textHafs + " ",
-                        fontSize = 22.sp,
-                        lineHeight = 40.sp,
+                        text = verse.text + " ",
+                        fontFamily = readingFont,
+                        fontSize = if (useMushafFont) 26.sp else 22.sp,
+                        lineHeight = if (useMushafFont) 48.sp else 40.sp,
                         textAlign = TextAlign.Justify,
                         modifier = Modifier.weight(1f),
                     )

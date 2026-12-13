@@ -81,6 +81,15 @@ interface AdhkarProgressDao {
 }
 
 @Dao
+interface ThemeSettingsDao {
+    @Query("SELECT * FROM theme_settings WHERE id = 0 LIMIT 1")
+    fun settingsFlow(): Flow<ThemeSettingsEntity?>
+
+    @Upsert
+    suspend fun save(settings: ThemeSettingsEntity)
+}
+
+@Dao
 interface PrayerSettingsDao {
     @Query("SELECT * FROM prayer_settings WHERE id = 0 LIMIT 1")
     fun settingsFlow(): Flow<PrayerSettingsEntity?>

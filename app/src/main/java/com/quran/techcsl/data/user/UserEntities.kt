@@ -60,6 +60,15 @@ data class DuaaFavoriteEntity(
     val addedAt: Long,
 )
 
+/** The user's appearance choices. Single row, id is always 0. */
+@Entity(tableName = "theme_settings")
+data class ThemeSettingsEntity(
+    @PrimaryKey val id: Int = 0,
+    val seedId: Int = 0,
+    val darkMode: String = "system", // "system" | "light" | "dark"
+    val useMushafFont: Boolean = false,
+)
+
 /** The user's prayer-time city/method/notification choice. Single row, id is always 0. */
 @Entity(tableName = "prayer_settings")
 data class PrayerSettingsEntity(

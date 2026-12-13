@@ -20,6 +20,7 @@ class UserDataRepository(context: Context) {
     private val adhkarDao = db.adhkarProgressDao()
     private val duaaDao = db.duaaFavoriteDao()
     private val prayerDao = db.prayerSettingsDao()
+    private val themeDao = db.themeSettingsDao()
 
     // ── Bookmarks ────────────────────────────────────────────────────────
     fun categoriesFlow(): Flow<List<BookmarkCategoryEntity>> = bookmarkDao.categoriesFlow()
@@ -134,4 +135,10 @@ class UserDataRepository(context: Context) {
     suspend fun prayerSettings(): PrayerSettingsEntity = prayerDao.settings() ?: PrayerSettingsEntity()
 
     suspend fun savePrayerSettings(settings: PrayerSettingsEntity) = prayerDao.save(settings)
+
+    // ── Appearance ───────────────────────────────────────────────────────
+    fun themeSettingsFlow(): Flow<ThemeSettingsEntity> =
+        themeDao.settingsFlow().map { it ?: ThemeSettingsEntity() }
+
+    suspend fun saveThemeSettings(settings: ThemeSettingsEntity) = themeDao.save(settings)
 }

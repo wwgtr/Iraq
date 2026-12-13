@@ -5,6 +5,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccessTime
 import androidx.compose.material.icons.filled.AutoStories
 import androidx.compose.material.icons.filled.Bookmarks
+import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.SelfImprovement
 import androidx.compose.material.icons.filled.VolunteerActivism
@@ -34,22 +35,33 @@ fun HomeScreen(
     onOpenAdhkarCategory: (String) -> Unit,
 ) {
     var tab by rememberSaveable { mutableStateOf(HomeTab.QURAN) }
+    var settingsOpen by remember { mutableStateOf(false) }
+
+    // A soft, translucent "glass" chrome — a scoped, dependency-free take on the Flutter
+    // app's liquid-glass surfaces (real backdrop blur needs a dedicated renderer; see README).
+    val glassAlpha = 0.86f
 
     Scaffold(
         topBar = {
             TopAppBar(
                 title = { Text(if (tab == HomeTab.QURAN) "قرآني" else tab.label) },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.surface.copy(alpha = glassAlpha),
+                ),
                 actions = {
                     if (tab == HomeTab.QURAN) {
                         IconButton(onClick = onOpenSearch) {
                             Icon(Icons.Default.Search, contentDescription = "بحث")
                         }
                     }
+                    IconButton(onClick = { settingsOpen = true }) {
+                        Icon(Icons.Default.Palette, contentDescription = "المظهر")
+                    }
                 },
             )
         },
         bottomBar = {
-            NavigationBar {
+            NavigationBar(containerColor = MaterialTheme.colorScheme.surface.copy(alpha = glassAlpha)) {
                 NavigationBarItem(
                     selected = tab == HomeTab.QURAN,
                     onClick = { tab = HomeTab.QURAN },
@@ -92,5 +104,9 @@ fun HomeScreen(
                 HomeTab.PRAYER -> PrayerTab()
             }
         }
+    }
+
+    if (settingsOpen) {
+        SettingsSheet(onDismiss = { settingsOpen = false })
     }
 }

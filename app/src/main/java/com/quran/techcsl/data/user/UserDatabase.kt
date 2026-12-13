@@ -20,6 +20,7 @@ import androidx.room.RoomDatabase
         AdhkarProgressEntity::class,
         DuaaFavoriteEntity::class,
         PrayerSettingsEntity::class,
+        ThemeSettingsEntity::class,
     ],
     version = 1,
     exportSchema = false,
@@ -31,6 +32,7 @@ abstract class UserDatabase : RoomDatabase() {
     abstract fun adhkarProgressDao(): AdhkarProgressDao
     abstract fun duaaFavoriteDao(): DuaaFavoriteDao
     abstract fun prayerSettingsDao(): PrayerSettingsDao
+    abstract fun themeSettingsDao(): ThemeSettingsDao
 
     companion object {
         @Volatile private var instance: UserDatabase? = null

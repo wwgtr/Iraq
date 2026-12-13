@@ -27,7 +27,8 @@ data class VerseEntity(
 
 /**
  * The KFGQPC/Hafs-Smart glyph-encoded text used for the real mushaf page layout (private-use-area
- * codepoints — must be rendered with the bundled HafsSmart font, see assets/fonts).
+ * codepoints — must be rendered with the bundled HafsSmart font, see res/font/hafs_smart.ttf and
+ * [com.quran.techcsl.ui.theme.AppFonts]).
  */
 @Entity(tableName = "verses_mushaf", primaryKeys = ["surah", "ayah"])
 data class VerseMushafEntity(

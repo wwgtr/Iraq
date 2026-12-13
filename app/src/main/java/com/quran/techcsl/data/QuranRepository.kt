@@ -4,6 +4,7 @@ import android.content.Context
 import com.quran.techcsl.data.db.QuranDatabase
 import com.quran.techcsl.data.entity.SurahEntity
 import com.quran.techcsl.data.entity.VerseEntity
+import com.quran.techcsl.data.entity.VerseMushafEntity
 
 /** Thin facade over the Room DAOs — the single place the UI layer talks to for Quran data. */
 class QuranRepository(context: Context) {
@@ -15,6 +16,9 @@ class QuranRepository(context: Context) {
 
     suspend fun verses(surah: Int, warsh: Boolean = false): List<VerseEntity> =
         db.verseDao().versesOf(surah)
+
+    /** The mushaf-accurate, page-layout text (PUA glyph codepoints — needs the HafsSmart font). */
+    suspend fun mushafVerses(surah: Int): List<VerseMushafEntity> = db.verseDao().mushafVersesOf(surah)
 
     suspend fun search(query: String): List<VerseEntity> {
         val sanitized = normalizeArabic(query.trim()).replace("\"", "")
