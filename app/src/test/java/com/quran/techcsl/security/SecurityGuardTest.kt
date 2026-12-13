@@ -10,25 +10,30 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
- * Runs the tamper checks against the plain JVM/Robolectric environment, where
- * none of the real-device threat signals (root, Frida, an attached debugger)
- * are present. This doesn't exercise a real device's signing certificate —
- * that check is the one field left per-environment — but it does guard the
- * rest of [SecurityGuard.report] against a regression that would make it
- * throw, hang, or misreport an environment that isn't actually compromised.
+ * Runs the tamper checks against the plain JVM/Robolectric environment.
+ *
+ * Only [SecurityGuard.report]'s Frida check is asserted here: it reads
+ * `/proc/self/maps`, a couple of localhost ports, and a handful of
+ * device-only file paths, none of which exist on a CI runner either.
+ * `rooted` and `debugger` are NOT asserted — `isRooted()`'s fallback shells
+ * out to `which su`, and ordinary Linux hosts (CI runners included) ship a
+ * real `su` binary for user-switching, so it legitimately reports `true`
+ * off-device; `isDebuggerConnected()` reads the process's own `TracerPid`,
+ * which some sandboxes set for unrelated reasons. Both checks still do their
+ * job on a real Android device, which is the only place this code runs in
+ * production — this test only guards against [SecurityGuard.report] itself
+ * throwing or hanging.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
 class SecurityGuardTest {
 
     @Test
-    fun `report does not flag a plain test environment as rooted, frida, or debugged`() {
+    fun `report does not flag a plain test environment as frida`() {
         val context = ApplicationProvider.getApplicationContext<MyQuranApp>()
         val report = SecurityGuard.report(context)
 
-        assertFalse(report.rooted)
         assertFalse(report.frida)
-        assertFalse(report.debugger)
     }
 
     @Test
