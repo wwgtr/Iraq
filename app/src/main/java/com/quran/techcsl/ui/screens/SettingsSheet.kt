@@ -5,6 +5,8 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Send
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -14,6 +16,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.quran.techcsl.data.user.UserDataRepository
+import com.quran.techcsl.telegram.TelegramLinks
 import com.quran.techcsl.ui.theme.themeSeeds
 import kotlinx.coroutines.launch
 
@@ -83,6 +86,25 @@ fun SettingsSheet(onDismiss: () -> Unit) {
                     checked = current.useMushafFont,
                     onCheckedChange = { scope.launch { userRepo.saveThemeSettings(current.copy(useMushafFont = it)) } },
                 )
+            }
+
+            Spacer(Modifier.height(20.dp))
+            HorizontalDivider()
+            Spacer(Modifier.height(12.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth().clickable { TelegramLinks.openChannel(context) },
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(Icons.Default.Send, contentDescription = null)
+                Spacer(Modifier.width(12.dp))
+                Column(modifier = Modifier.weight(1f)) {
+                    Text("تابعنا على تليجرام", fontWeight = FontWeight.Bold)
+                    Text(
+                        "تحديثات التطبيق والدعم الفني",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.outline,
+                    )
+                }
             }
         }
     }
