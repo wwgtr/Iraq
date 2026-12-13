@@ -59,3 +59,15 @@ data class DuaaFavoriteEntity(
     @PrimaryKey val duaaId: String,
     val addedAt: Long,
 )
+
+/** The user's prayer-time city/method/notification choice. Single row, id is always 0. */
+@Entity(tableName = "prayer_settings")
+data class PrayerSettingsEntity(
+    @PrimaryKey val id: Int = 0,
+    val cityIndex: Int = 2, // بغداد
+    val methodIndex: Int = 0, // الجعفري
+    val customLat: Double? = null,
+    val customLng: Double? = null,
+    val customName: String? = null,
+    val notificationsEnabled: Boolean = false,
+)

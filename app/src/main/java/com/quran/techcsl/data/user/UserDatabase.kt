@@ -19,6 +19,7 @@ import androidx.room.RoomDatabase
         ReadingPositionEntity::class,
         AdhkarProgressEntity::class,
         DuaaFavoriteEntity::class,
+        PrayerSettingsEntity::class,
     ],
     version = 1,
     exportSchema = false,
@@ -29,6 +30,7 @@ abstract class UserDatabase : RoomDatabase() {
     abstract fun readingPositionDao(): ReadingPositionDao
     abstract fun adhkarProgressDao(): AdhkarProgressDao
     abstract fun duaaFavoriteDao(): DuaaFavoriteDao
+    abstract fun prayerSettingsDao(): PrayerSettingsDao
 
     companion object {
         @Volatile private var instance: UserDatabase? = null

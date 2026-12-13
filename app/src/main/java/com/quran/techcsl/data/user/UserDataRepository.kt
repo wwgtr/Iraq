@@ -7,6 +7,7 @@ import java.util.Locale
 import java.util.UUID
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 
 private fun todayKey(): String =
     SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
@@ -18,6 +19,7 @@ class UserDataRepository(context: Context) {
     private val positionDao = db.readingPositionDao()
     private val adhkarDao = db.adhkarProgressDao()
     private val duaaDao = db.duaaFavoriteDao()
+    private val prayerDao = db.prayerSettingsDao()
 
     // ── Bookmarks ────────────────────────────────────────────────────────
     fun categoriesFlow(): Flow<List<BookmarkCategoryEntity>> = bookmarkDao.categoriesFlow()
@@ -124,4 +126,12 @@ class UserDataRepository(context: Context) {
             duaaDao.add(DuaaFavoriteEntity(duaaId = duaaId, addedAt = System.currentTimeMillis()))
         }
     }
+
+    // ── Prayer-time settings ─────────────────────────────────────────────
+    fun prayerSettingsFlow(): Flow<PrayerSettingsEntity> =
+        prayerDao.settingsFlow().map { it ?: PrayerSettingsEntity() }
+
+    suspend fun prayerSettings(): PrayerSettingsEntity = prayerDao.settings() ?: PrayerSettingsEntity()
+
+    suspend fun savePrayerSettings(settings: PrayerSettingsEntity) = prayerDao.save(settings)
 }

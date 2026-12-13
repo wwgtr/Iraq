@@ -2,6 +2,7 @@ package com.quran.techcsl.ui.screens
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AccessTime
 import androidx.compose.material.icons.filled.AutoStories
 import androidx.compose.material.icons.filled.Bookmarks
 import androidx.compose.material.icons.filled.Search
@@ -17,6 +18,7 @@ private enum class HomeTab(val label: String) {
     ADHKAR("الأذكار"),
     DUAA("الأدعية"),
     LIBRARY("المحفوظات"),
+    PRAYER("المواقيت"),
 }
 
 /**
@@ -72,6 +74,12 @@ fun HomeScreen(
                     icon = { Icon(Icons.Default.Bookmarks, contentDescription = null) },
                     label = { Text(HomeTab.LIBRARY.label) },
                 )
+                NavigationBarItem(
+                    selected = tab == HomeTab.PRAYER,
+                    onClick = { tab = HomeTab.PRAYER },
+                    icon = { Icon(Icons.Default.AccessTime, contentDescription = null) },
+                    label = { Text(HomeTab.PRAYER.label) },
+                )
             }
         },
     ) { padding ->
@@ -81,6 +89,7 @@ fun HomeScreen(
                 HomeTab.ADHKAR -> AdhkarHomeTab(onOpenCategory = onOpenAdhkarCategory)
                 HomeTab.DUAA -> DuaaTab()
                 HomeTab.LIBRARY -> LibraryTab(onOpenVerse = { s, a -> onOpenSurah(s, a) })
+                HomeTab.PRAYER -> PrayerTab()
             }
         }
     }

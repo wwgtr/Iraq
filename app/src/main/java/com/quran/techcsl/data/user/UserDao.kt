@@ -81,6 +81,18 @@ interface AdhkarProgressDao {
 }
 
 @Dao
+interface PrayerSettingsDao {
+    @Query("SELECT * FROM prayer_settings WHERE id = 0 LIMIT 1")
+    fun settingsFlow(): Flow<PrayerSettingsEntity?>
+
+    @Query("SELECT * FROM prayer_settings WHERE id = 0 LIMIT 1")
+    suspend fun settings(): PrayerSettingsEntity?
+
+    @Upsert
+    suspend fun save(settings: PrayerSettingsEntity)
+}
+
+@Dao
 interface DuaaFavoriteDao {
     @Query("SELECT duaaId FROM duaa_favorites")
     fun favoriteIdsFlow(): Flow<List<String>>
